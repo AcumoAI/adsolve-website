@@ -58,7 +58,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-between adsolve-horizon-hero text-[#FAF8FF] overflow-hidden">
+    <section className="relative min-h-[88svh] lg:min-h-[100svh] flex flex-col justify-between adsolve-horizon-hero text-[#FAF8FF] overflow-hidden">
       {/* Subtle film grain for smooth perceptual gradient depth */}
       <div
         aria-hidden="true"
@@ -66,7 +66,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
       />
 
       {/* Top Navigation */}
-      <header className="relative z-30 site-container pt-6 pb-4">
+      <header className="relative z-30 site-container pt-4 pb-2 sm:pt-6 sm:pb-4">
         <div className="flex items-center justify-between">
           {/* All-white Brand Lockup (AdSolve guidelines for dark brand backgrounds) */}
           <a
@@ -156,34 +156,19 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
       </header>
 
       {/* Main Editorial Stage */}
-      <div className="relative z-20 flex-1 flex items-center py-8 sm:py-12 lg:py-14">
+      <div className="relative z-20 flex-1 flex items-center py-10 sm:py-14 lg:py-14">
         <div className="relative w-full">
           <div className="site-container relative z-10">
-            {/* Compact artwork on mobile/tablet with soft bottom dissolve */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:hidden w-48 sm:w-56 -ml-5 sm:-ml-8 mb-3 pointer-events-none select-none"
-              style={{
-                maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 78%, transparent 100%)",
-              }}
-            >
-              <HeroHandBulbArtwork />
-            </motion.div>
-
-            {/* Left-Aligned Editorial Typography Block */}
+            {/* Left-Aligned Editorial Typography Block (poster-scale on mobile, paired with hand on lg+) */}
             <div className="lg:pl-[31%] xl:pl-[32%] flex flex-col items-start text-left">
               {/* Brand Eyebrow Kicker */}
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="flex items-center gap-3 text-sm font-display font-bold tracking-[0.16em] uppercase text-[#66B6FF] mb-6"
+                className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-display font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#66B6FF] mb-5 sm:mb-6 whitespace-nowrap"
               >
-                <span className="h-[2px] w-9 bg-[#1B8CFC]" />
+                <span className="h-[2px] w-6 sm:w-9 shrink-0 bg-[#1B8CFC]" />
                 <span>Edmonton Digital Marketing Agency</span>
               </motion.div>
 
@@ -198,26 +183,28 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
                 }}
                 className="w-full"
               >
-                <h1 className="font-display font-black leading-[0.98] text-[clamp(3rem,6.8vw,7.4rem)] text-[#FAF8FF]">
-                  <span className="block tracking-[0.025em]">Fortune 500</span>
-                  <span className="block tracking-[0.025em]">
+                <h1 className="font-display font-black leading-[0.95] lg:leading-[0.98] text-[clamp(3rem,12.2vw,5.4rem)] lg:text-[clamp(3rem,6.8vw,7.4rem)] text-[#FAF8FF]">
+                  <span className="block tracking-[0.02em] lg:tracking-[0.025em]">
+                    Fortune 500
+                  </span>
+                  <span className="block tracking-[0.02em] lg:tracking-[0.025em]">
                     Strategies<span className="text-[#E113FC]">.</span>
                   </span>
-                  <span className="block tracking-[-0.025em] text-[#6EB8FF] mt-1">
+                  <span className="block tracking-[-0.025em] text-[#6EB8FF] mt-1.5 lg:mt-1">
                     Small Business
                   </span>
                 </h1>
 
                 {/* "Soul." paired directly in front of the supporting paragraph */}
-                <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10 xl:gap-12 mt-1">
+                <div className="flex flex-col lg:flex-row lg:items-center gap-5 sm:gap-6 lg:gap-10 xl:gap-12 mt-1">
                   <span
                     aria-hidden="false"
-                    className="font-display font-black leading-[0.98] tracking-[-0.025em] text-[clamp(3rem,6.8vw,7.4rem)] text-[#6EB8FF] shrink-0"
+                    className="font-display font-black leading-[0.95] lg:leading-[0.98] tracking-[-0.025em] text-[clamp(3rem,12.2vw,5.4rem)] lg:text-[clamp(3rem,6.8vw,7.4rem)] text-[#6EB8FF] shrink-0"
                   >
                     Soul<span className="text-[#FAF8FF]">.</span>
                   </span>
 
-                  <p className="text-base sm:text-lg lg:text-xl text-[#EAE4FA]/85 leading-[1.55] max-w-xl lg:pt-1">
+                  <p className="text-lg sm:text-xl lg:text-xl text-[#EAE4FA]/85 leading-[1.55] max-w-xl lg:pt-1">
                     We light the way for ambitious local businesses to shine
                     brighter and reach higher—turning hidden gems into household
                     names with SEO, social media, and high-ROI paid campaigns.
@@ -234,14 +221,14 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
                   delay: 0.14,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-7 sm:mt-8"
+                className="mt-6 sm:mt-8"
               >
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 -ml-4 rounded-lg text-base font-display font-semibold text-[#FAF8FF]/90 hover:text-white hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 -ml-4 rounded-lg text-lg sm:text-xl lg:text-base font-display font-semibold text-[#FAF8FF]/90 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <span>See Client Wins</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-5 h-5 lg:w-4 lg:h-4" />
                 </a>
               </motion.div>
             </div>
@@ -249,19 +236,19 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Larger Desktop Hand + Bulb Artwork Flush to Bottom-Left Edge (Zero Left Gap) */}
+      {/* Desktop Hand + Bulb Artwork Flush to Bottom-Left Edge (clean clearance at 1024px & xl+) */}
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none select-none hidden lg:block absolute bottom-0 -left-3 xl:-left-4 z-10 w-[clamp(22rem,31vw,35rem)]"
+        className="pointer-events-none select-none hidden lg:block absolute bottom-0 -left-3 xl:-left-4 z-10 lg:w-[clamp(17.5rem,26vw,25rem)] xl:w-[clamp(22rem,30vw,34rem)]"
       >
         <HeroHandBulbArtwork />
       </motion.div>
 
       {/* Scrolling 3rd-Party Partner & Platform Ticker Anchored Over the AdSolve Horizon */}
       <div
-        className="relative z-20 pt-4 pb-8 sm:pb-10 overflow-hidden"
+        className="relative z-20 pt-2 sm:pt-4 pb-5 sm:pb-10 overflow-hidden"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",

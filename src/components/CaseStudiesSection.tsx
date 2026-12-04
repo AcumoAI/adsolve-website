@@ -290,10 +290,10 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
           <button
             type="button"
             onClick={() => onOpenAudit("Full Case Study Deck")}
-            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-lg btn-accent text-white font-display font-semibold text-base sm:text-lg cursor-pointer"
+            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#1B0536] font-display font-semibold text-base sm:text-lg transition-colors cursor-pointer"
           >
             <span>Request Full Case Study Deck</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white text-[#1B0536] transition-transform duration-300 group-hover:rotate-45">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md btn-accent text-white transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </button>
