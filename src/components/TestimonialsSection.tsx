@@ -204,47 +204,6 @@ export function TestimonialsSection() {
       id="reviews"
       className="relative overflow-hidden border-y border-white/5 bg-[#120324] py-20 text-white sm:py-28"
     >
-      {/* Texture + ambient light */}
-      <div
-        aria-hidden="true"
-        className="hero-noise pointer-events-none absolute inset-0"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/3 h-80 w-80 rounded-full bg-[#E113FC]/10 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#503EDF]/15 blur-[110px]"
-      />
-
-      {/* Scattered light points */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[7%] top-[11%] h-1 w-1 rounded-full bg-white/60 shadow-[0_0_8px_2px_rgba(255,255,255,0.35)]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[9%] top-[16%] h-1.5 w-1.5 rounded-full bg-white/45 shadow-[0_0_10px_3px_rgba(255,255,255,0.25)]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[15%] top-[42%] h-1 w-1 rounded-full bg-white/35"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[18%] top-[47%] h-1 w-1 rounded-full bg-white/35"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[4%] bottom-[18%] h-1.5 w-1.5 rounded-full bg-[#1B8CFC]/40 shadow-[0_0_10px_3px_rgba(27,140,252,0.25)]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[6%] bottom-[24%] h-1 w-1 rounded-full bg-[#E113FC]/45"
-      />
-
       <div className="relative">
         {/* Centered editorial header */}
         <div className="site-container relative z-10">
@@ -272,25 +231,10 @@ export function TestimonialsSection() {
           </motion.div>
         </div>
 
-        {/* Luminous arc + moving testimonial rows */}
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -top-24 z-0 flex justify-center"
-          >
-            <div className="h-[24rem] w-[85%] rounded-[50%] bg-[#1B8CFC]/20 blur-[100px] sm:h-[30rem]" />
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -top-20 z-0 flex justify-center"
-          >
-            <div className="h-[24rem] w-[120%] rounded-[50%] border-t border-[#4DA9FF]/40 shadow-[0_-30px_100px_15px_rgba(27,140,252,0.22)] sm:h-[30rem]" />
-          </div>
-
-          <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
-            <MarqueeRow items={topRow} direction="right" duration={72} />
-            <MarqueeRow items={bottomRow} direction="left" duration={58} />
-          </div>
+        {/* Moving testimonial rows */}
+        <div className="relative flex flex-col gap-4 sm:gap-5">
+          <MarqueeRow items={topRow} direction="right" duration={72} />
+          <MarqueeRow items={bottomRow} direction="left" duration={58} />
         </div>
 
         <div className="site-container mt-10 sm:mt-12">
