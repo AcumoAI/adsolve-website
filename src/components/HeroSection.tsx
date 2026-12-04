@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Menu, TrendingUp, X } from "lucide-react";
-import { HeroMonumentalWordmark, LightbulbMark } from "./BrandMarks";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { LightbulbMark } from "./BrandMarks";
 
 interface HeroSectionProps {
   onOpenAudit: (service?: string) => void;
@@ -27,74 +27,109 @@ const marqueeItems = [
   "GA4 Analytics",
 ];
 
+function HeroHandBulbArtwork() {
+  return (
+    <div className="relative w-full">
+      {/* Subtle ambient light spill behind the glowing bulb */}
+      <span
+        aria-hidden="true"
+        className="bulb-ambient-glow pointer-events-none absolute z-0 w-[56%] aspect-square rounded-full"
+        style={{ left: "64.26%", top: "14.79%" }}
+      />
+
+      {/* Dark-native hand + lightbulb illustration */}
+      <img
+        src="/images/hero-hand-bulb.png"
+        alt="Illustrated hand holding a glowing AdSolve lightbulb"
+        className="bulb-artwork-ignite relative z-10 w-full h-auto block"
+      />
+
+      {/* Soft inner filament illumination (screen-blended over bulb core) */}
+      <span
+        aria-hidden="true"
+        className="bulb-core-glow pointer-events-none absolute z-20 w-[27%] aspect-square rounded-full"
+        style={{ left: "64.26%", top: "14.79%" }}
+      />
+    </div>
+  );
+}
+
 export function HeroSection({ onOpenAudit }: HeroSectionProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <section className="relative surface-indigo text-white overflow-hidden">
-      {/* Film-grain noise for a premium feel */}
-      <div aria-hidden="true" className="hero-noise pointer-events-none absolute inset-0" />
+    <section className="relative min-h-[100svh] flex flex-col justify-between adsolve-horizon-hero text-[#FAF8FF] overflow-hidden">
+      {/* Subtle film grain for smooth perceptual gradient depth */}
+      <div
+        aria-hidden="true"
+        className="hero-noise pointer-events-none absolute inset-0 opacity-15"
+      />
 
       {/* Top Navigation */}
-      <header className="relative z-20 site-container pt-5 pb-3">
+      <header className="relative z-30 site-container pt-6 pb-4">
         <div className="flex items-center justify-between">
-          {/* Brand Compact Nav Lockup */}
+          {/* All-white Brand Lockup (AdSolve guidelines for dark brand backgrounds) */}
           <a
             href="#"
             className="inline-flex items-center gap-2.5 group focus:outline-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 border border-white/25 text-white transition-transform duration-300 group-hover:scale-105">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 border border-white/15 text-white transition-transform duration-300 group-hover:scale-105">
               <LightbulbMark className="w-4 h-5" />
             </span>
-            <span className="font-display font-bold tracking-tight text-lg text-white">
-              AdSolve<span className="font-normal text-white/80 ml-1">Media</span>
+            <span className="font-display font-extrabold tracking-tight text-xl text-[#FAF8FF]">
+              AdSolve
+              <span className="font-normal text-[#C8BFE6] ml-1">Media</span>
             </span>
           </a>
 
           {/* Desktop Nav Links */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-8 text-base font-medium text-white/85"
+            className="hidden md:flex items-center gap-9 text-base font-medium text-[#E4DDF8]/80"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-white transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-[0.125rem] after:w-0 after:bg-white after:transition-all hover:after:w-full"
+                className="hover:text-white transition-colors relative after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-[#1B8CFC] after:transition-all hover:after:w-full"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA Pill */}
+          {/* Desktop CTA Button */}
           <div className="hidden md:flex items-center gap-3">
             <button
               type="button"
               onClick={() => onOpenAudit()}
-              className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-lg bg-white/12 hover:bg-white/20 border border-white/30 text-base font-medium text-white transition-all cursor-pointer"
+              className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-2 rounded-lg bg-white hover:bg-[#FAF8FF] text-base font-display font-semibold text-[#1B0536] transition-colors cursor-pointer"
             >
               <span>Free Audit</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white text-[#1B0536] transition-transform duration-300 group-hover:rotate-45">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#503EDF] text-white transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 border border-white/25 text-white"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 rounded-2xl bg-[#1B0536]/92 border border-white/15 p-5 flex flex-col gap-4">
+          <div className="md:hidden mt-4 rounded-xl bg-[#120324] border border-white/12 p-5 flex flex-col gap-4 text-white">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -111,7 +146,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
                 setMobileMenuOpen(false);
                 onOpenAudit();
               }}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-base font-semibold text-[#1B0536]"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E113FC] px-5 py-3 text-base font-semibold text-white cursor-pointer"
             >
               <span>Book Your Free Audit</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -120,104 +155,113 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
         )}
       </header>
 
-      {/* Main Hero Body */}
-      <div className="relative z-10 site-container pt-6 sm:pt-8 pb-10 sm:pb-14">
-        {/* Monumental Brand Wordmark */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 sm:mb-14"
-        >
-          <HeroMonumentalWordmark />
-        </motion.div>
+      {/* Main Editorial Stage */}
+      <div className="relative z-20 flex-1 flex items-center py-8 sm:py-12 lg:py-14">
+        <div className="relative w-full">
+          <div className="site-container relative z-10">
+            {/* Compact artwork on mobile/tablet with soft bottom dissolve */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="lg:hidden w-48 sm:w-56 -ml-5 sm:-ml-8 mb-3 pointer-events-none select-none"
+              style={{
+                maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 78%, transparent 100%)",
+              }}
+            >
+              <HeroHandBulbArtwork />
+            </motion.div>
 
-        {/* Signature 2-Column Editorial Split Underneath */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col items-start text-left"
-          >
-            <div className="flex items-center gap-3 text-sm font-semibold tracking-[0.16em] uppercase text-white mb-6"><span className="h-px w-8 bg-white" /><span>Edmonton Digital Marketing Agency</span></div>
-
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-[-0.025em] text-white mb-5">
-              Fortune 500 Strategies.{" "}
-              <span className="text-white/90 block sm:inline">
-                Small Business Soul.
-              </span>
-            </h2>
-
-            <p className="text-lg sm:text-xl lg:text-2xl text-white/85 leading-relaxed max-w-md mb-8">
-              We light the way for ambitious local businesses to shine brighter
-              and reach higher—turning hidden gems into household names with
-              SEO, social media, and high-ROI paid campaigns.
-            </p>
-
-            {/* Primary Pill CTA + Secondary Link */}
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onOpenAudit()}
-                className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-lg bg-white hover:bg-[#FAF8FF] text-[#1B0536] font-display font-semibold text-base sm:text-lg transition-colors cursor-pointer"
+            {/* Left-Aligned Editorial Typography Block */}
+            <div className="lg:pl-[31%] xl:pl-[32%] flex flex-col items-start text-left">
+              {/* Brand Eyebrow Kicker */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="flex items-center gap-3 text-sm font-display font-bold tracking-[0.16em] uppercase text-[#66B6FF] mb-6"
               >
-                <span>Book a Free Audit</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#1B0536] text-white transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </button>
+                <span className="h-[2px] w-9 bg-[#1B8CFC]" />
+                <span>Edmonton Digital Marketing Agency</span>
+              </motion.div>
 
-              <a
-                href="#work"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-base font-medium text-white/90 hover:text-white hover:bg-white/10 transition-colors"
+              {/* Properly Aligned Headline + Paragraph Inline In Front of "Soul." */}
+              <motion.div
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-full"
               >
-                <span>See Client Wins</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </motion.div>
+                <h1 className="font-display font-black leading-[0.98] text-[clamp(3rem,6.8vw,7.4rem)] text-[#FAF8FF]">
+                  <span className="block tracking-[0.025em]">Fortune 500</span>
+                  <span className="block tracking-[0.025em]">
+                    Strategies<span className="text-[#E113FC]">.</span>
+                  </span>
+                  <span className="block tracking-[-0.025em] text-[#6EB8FF] mt-1">
+                    Small Business
+                  </span>
+                </h1>
 
-          {/* Right Editorial Photography Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 relative"
-          >
-            {/* Outer subtle luminous frame */}
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-[#1B0536]">
-                <img
-                  src="/images/hero-team.jpg"
-                  alt="AdSolve Media digital marketing strategists collaborating on client growth campaigns"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
-                {/* Floating Glass Growth Proof Pill */}
-                <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs flex items-center gap-3.5 rounded-lg bg-[#1B0536] px-4 py-3 text-white">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md btn-accent text-white">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="font-display font-bold text-base leading-tight">
-                      +312% Avg. Growth
-                    </p>
-                    <p className="text-sm text-white/75">
-                      Organic &amp; paid pipeline in 6 months
-                    </p>
-                  </div>
+                {/* "Soul." paired directly in front of the supporting paragraph */}
+                <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10 xl:gap-12 mt-1">
+                  <span
+                    aria-hidden="false"
+                    className="font-display font-black leading-[0.98] tracking-[-0.025em] text-[clamp(3rem,6.8vw,7.4rem)] text-[#6EB8FF] shrink-0"
+                  >
+                    Soul<span className="text-[#FAF8FF]">.</span>
+                  </span>
+
+                  <p className="text-base sm:text-lg lg:text-xl text-[#EAE4FA]/85 leading-[1.55] max-w-xl lg:pt-1">
+                    We light the way for ambitious local businesses to shine
+                    brighter and reach higher—turning hidden gems into household
+                    names with SEO, social media, and high-ROI paid campaigns.
+                  </p>
                 </div>
-              </div>
-            </div>
+              </motion.div>
 
-          </motion.div>
+              {/* Reverted Clean Inline "See Client Wins" Link */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.14,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mt-7 sm:mt-8"
+              >
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 -ml-4 rounded-lg text-base font-display font-semibold text-[#FAF8FF]/90 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  <span>See Client Wins</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </motion.div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Blended Partner & Platform Ticker (Part of the Hero Backdrop) */}
+      {/* Larger Desktop Hand + Bulb Artwork Flush to Bottom-Left Edge (Zero Left Gap) */}
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none select-none hidden lg:block absolute bottom-0 -left-3 xl:-left-4 z-10 w-[clamp(22rem,31vw,35rem)]"
+      >
+        <HeroHandBulbArtwork />
+      </motion.div>
+
+      {/* Scrolling 3rd-Party Partner & Platform Ticker Anchored Over the AdSolve Horizon */}
       <div
-        className="relative z-10 pt-2 pb-9 sm:pb-12 overflow-hidden"
+        className="relative z-20 pt-4 pb-8 sm:pb-10 overflow-hidden"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
@@ -231,10 +275,10 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
               key={`${item}-${idx}`}
               className="flex items-center gap-12 sm:gap-16 shrink-0"
             >
-              <span className="font-display font-bold tracking-[-0.01em] text-2xl sm:text-3xl md:text-[1.7rem] text-white/75 hover:text-white transition-colors whitespace-nowrap select-none">
+              <span className="font-display font-bold tracking-[-0.01em] text-2xl sm:text-3xl md:text-[1.7rem] text-white/92 hover:text-white transition-colors whitespace-nowrap select-none">
                 {item}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-white/35 shrink-0" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/55 shrink-0" />
             </div>
           ))}
         </div>

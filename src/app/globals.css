@@ -163,3 +163,158 @@
     display: none;
   }
 }
+
+/* Color-theory AdSolve nocturnal horizon backdrop:
+   60% calm Deep Midnight (#140328 -> #1B0536) upper zone (same 48% divide),
+   30% analogous Royal Indigo (#503EDF) mid-rise,
+   10% warm-left Magenta (#E113FC) / cool-right Electric Blue (#1B8CFC) chromatic horizon */
+.adsolve-horizon-hero {
+  background-color: #1B0536;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 14% 100%, rgba(225, 19, 252, 0.62) 0%, rgba(166, 56, 252, 0.24) 44%, rgba(225, 19, 252, 0) 74%),
+    radial-gradient(ellipse 72% 46% at 88% 100%, rgba(27, 140, 252, 0.72) 0%, rgba(80, 62, 223, 0.28) 46%, rgba(27, 140, 252, 0) 76%),
+    radial-gradient(ellipse 78% 40% at 50% 100%, rgba(80, 62, 223, 0.85) 0%, rgba(80, 62, 223, 0) 74%),
+    linear-gradient(
+      180deg,
+      #140328 0%,
+      #1B0536 46%,
+      #2A1164 62%,
+      #422BC2 78%,
+      #503EDF 100%
+    );
+}
+
+@supports (background-image: linear-gradient(in oklch, #1B0536, #503EDF)) {
+  .adsolve-horizon-hero {
+    background-image:
+      radial-gradient(ellipse 68% 42% at 14% 100%, rgba(225, 19, 252, 0.62) 0%, rgba(166, 56, 252, 0.24) 44%, rgba(225, 19, 252, 0) 74%),
+      radial-gradient(ellipse 72% 46% at 88% 100%, rgba(27, 140, 252, 0.72) 0%, rgba(80, 62, 223, 0.28) 46%, rgba(27, 140, 252, 0) 76%),
+      radial-gradient(ellipse 78% 40% at 50% 100%, rgba(80, 62, 223, 0.85) 0%, rgba(80, 62, 223, 0) 74%),
+      linear-gradient(
+        in oklch 180deg,
+        #140328 0%,
+        #1B0536 46%,
+        #2B1268 62%,
+        #442ECA 78%,
+        #503EDF 100%
+      );
+  }
+}
+
+/* Subtle Hero lightbulb turn-on ignition + soft breathing glow */
+@keyframes bulbHaloIgnite {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.84);
+  }
+  30% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  44% {
+    opacity: 0.34;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  70% {
+    opacity: 0.84;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes bulbHaloBreath {
+  0%, 100% {
+    opacity: 0.46;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@keyframes bulbCoreBreath {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes bulbArtworkIgnite {
+  0% {
+    filter: brightness(0.86) saturate(0.9);
+  }
+  30% {
+    filter: brightness(1.05) saturate(1.05);
+  }
+  44% {
+    filter: brightness(0.92) saturate(0.95);
+  }
+  70%, 100% {
+    filter: brightness(1.04) saturate(1.04);
+  }
+}
+
+.bulb-ambient-glow {
+  background: radial-gradient(
+    circle,
+    rgba(225, 19, 252, 0.52) 0%,
+    rgba(166, 56, 252, 0.32) 34%,
+    rgba(27, 140, 252, 0.18) 58%,
+    rgba(27, 5, 54, 0) 76%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation:
+    bulbHaloIgnite 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+    bulbHaloBreath 3.8s ease-in-out 1.5s infinite;
+}
+
+.bulb-core-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 150, 255, 0.46) 32%,
+    rgba(110, 195, 255, 0.24) 58%,
+    rgba(27, 140, 252, 0) 78%
+  );
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation:
+    bulbHaloIgnite 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+    bulbCoreBreath 3.8s ease-in-out 1.5s infinite;
+}
+
+.bulb-artwork-ignite {
+  animation: bulbArtworkIgnite 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-ambient-glow {
+    animation: none;
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .bulb-core-glow {
+    animation: none;
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .bulb-artwork-ignite {
+    animation: none;
+    filter: none;
+  }
+}
+
