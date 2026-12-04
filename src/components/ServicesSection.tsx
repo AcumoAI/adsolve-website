@@ -98,10 +98,6 @@ export function ServicesSection({ onOpenAudit }: ServicesSectionProps) {
       id="services"
       className="relative py-20 sm:py-28 bg-[#FAF8FF] text-[#1B0536] overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[27.5rem] h-[27.5rem] rounded-full bg-[#A638FC]/6 blur-3xl"
-      />
 
       <div className="relative site-container">
         {/* Editorial Headline */}
@@ -112,12 +108,12 @@ export function ServicesSection({ onOpenAudit }: ServicesSectionProps) {
           transition={{ duration: 0.55 }}
           className="text-center max-w-5xl mx-auto mb-14 sm:mb-16"
         >
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#503EDF]/8 text-[#503EDF] font-display font-semibold text-sm tracking-[0.14em] uppercase mb-4">
+          <span className="inline-flex items-center gap-2 text-[#503EDF] font-display font-semibold text-sm tracking-[0.14em] uppercase mb-4">
             Our Capabilities
           </span>
           <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.08] text-[#1B0536]">
             High-impact marketing built to{" "}
-            <span className="adsolve-gradient-text">outthink big budgets</span>
+            <span className="text-accent">outthink big budgets</span>
           </h2>
         </motion.div>
 

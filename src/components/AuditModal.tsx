@@ -69,7 +69,7 @@ export function AuditModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleResetAndClose}
-            className="absolute inset-0 bg-[#120324]/75 backdrop-blur-md"
+            className="absolute inset-0 bg-[#120324]/75"
           />
 
           {/* Modal Card */}
@@ -78,7 +78,7 @@ export function AuditModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25 }}
-            className="relative z-10 w-full max-w-lg rounded-[1.75rem] bg-white text-[#1B0536] p-6 sm:p-8 shadow-[0_32px_90px_rgba(18,3,36,0.5)] border border-[#503EDF]/15"
+            className="relative z-10 w-full max-w-lg rounded-xl bg-white text-[#1B0536] p-6 sm:p-8 border border-[#503EDF]/15"
           >
             <button
               type="button"
@@ -91,7 +91,7 @@ export function AuditModal({
 
             {submitted ? (
               <div className="py-6 text-center">
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl adsolve-gradient-bar text-white shadow-lg">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl btn-accent text-white">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3
@@ -211,7 +211,7 @@ export function AuditModal({
 
                   <button
                     type="submit"
-                    className="w-full mt-2 group inline-flex items-center justify-center gap-2.5 rounded-full adsolve-gradient-bar px-6 py-3.5 text-sm sm:text-base font-display font-semibold text-white shadow-[0_14px_30px_rgba(80,62,223,0.3)] hover:opacity-95 transition-opacity cursor-pointer"
+                    className="w-full mt-2 group inline-flex items-center justify-center gap-2.5 rounded-lg btn-accent px-6 py-3.5 text-sm sm:text-base font-display font-semibold text-white hover:opacity-95 transition-opacity cursor-pointer"
                   >
                     <span>Send My Free Audit</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

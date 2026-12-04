@@ -45,7 +45,7 @@ const caseStudies: CaseStudy[] = [
     ],
     image: "/images/case-coffee.jpg",
     cardBg:
-      "bg-gradient-to-br from-[#FFFFFF] via-[#FFF7F3] to-[#F4EEFF]",
+      "bg-white",
     tagStyle: "bg-[#1B0536]/7 text-[#1B0536]/80 border-[#1B0536]/12",
     highlightBadge: "+340% Online Subscriptions",
   },
@@ -63,7 +63,7 @@ const caseStudies: CaseStudy[] = [
     ],
     image: "/images/case-skincare.jpg",
     cardBg:
-      "bg-gradient-to-br from-[#FFFFFF] via-[#F7F1FF] to-[#EDF6FF]",
+      "bg-[#F1ECFF]",
     tagStyle: "bg-[#503EDF]/8 text-[#503EDF] border-[#503EDF]/15",
     highlightBadge: "-62% Cost Per Acquisition",
   },
@@ -81,7 +81,7 @@ const caseStudies: CaseStudy[] = [
     ],
     image: "/images/case-interiors.jpg",
     cardBg:
-      "bg-gradient-to-br from-[#FFFFFF] via-[#EFF7FF] to-[#F9EEFF]",
+      "bg-[#E6F2FF]",
     tagStyle: "bg-[#1B8CFC]/10 text-[#146CC9] border-[#1B8CFC]/20",
     highlightBadge: "$420k+ Attributed Pipeline",
   },
@@ -134,7 +134,7 @@ function StickyCaseCard({
           scale,
           transformOrigin: "top center",
         }}
-        className={`relative rounded-[1.75rem] overflow-hidden text-[#1B0536] shadow-[0_28px_70px_rgba(8,2,18,0.45)] transition-shadow lg:h-[min(44rem,calc(100vh-9rem))] ${study.cardBg}`}
+        className={`relative rounded-xl overflow-hidden text-[#1B0536] transition-shadow lg:h-[min(44rem,calc(100vh-9rem))] ${study.cardBg}`}
       >
         <motion.div
           style={{ opacity: contentOpacity }}
@@ -171,7 +171,7 @@ function StickyCaseCard({
               <button
                 type="button"
                 onClick={() => onOpenAudit(`Case Study: ${study.client}`)}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#1B0536] text-white font-display font-semibold text-base hover:bg-[#503EDF] transition-colors shadow-[0_10px_24px_rgba(27,5,54,0.18)] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#1B0536] text-white font-display font-semibold text-base hover:bg-[#503EDF] transition-colors cursor-pointer"
               >
                 <span>View Breakdown</span>
               </button>
@@ -225,20 +225,18 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 left-1/4 w-[32.5rem] h-[32.5rem] rounded-full bg-[#E113FC]/12 blur-3xl" />
-        <div className="absolute bottom-12 right-0 w-[33.75rem] h-[33.75rem] rounded-full bg-[#1B8CFC]/12 blur-3xl" />
       </div>
 
       <div className="relative site-container">
         {/* Clean Centered Section Heading (matching the reference framing) */}
         <div className="text-center max-w-5xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-sm font-display font-semibold uppercase tracking-[0.16em] text-white/85 mb-4">
+          <span className="inline-flex items-center gap-2 text-sm font-display font-semibold uppercase tracking-[0.16em] text-white/85 mb-4">
             Featured Case Studies
           </span>
 
           <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.08] text-white mb-4">
             Campaigns that turned{" "}
-            <span className="adsolve-gradient-text">
+            <span className="text-accent">
               hidden gems into leaders
             </span>
           </h2>
@@ -257,9 +255,9 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
                   key={channel}
                   type="button"
                   onClick={() => setSelectedChannel(channel)}
-                  className={`px-3.5 py-1.5 rounded-full text-sm sm:text-base font-medium transition-all cursor-pointer border ${
+                  className={`px-4 py-2 rounded-lg text-sm sm:text-base font-medium transition-all cursor-pointer border ${
                     active
-                      ? "adsolve-gradient-bar border-transparent text-white shadow-[0_6px_20px_rgba(225,19,252,0.35)]"
+                      ? "btn-accent border-transparent text-white"
                       : "bg-white/6 border-white/15 text-white/75 hover:bg-white/12 hover:text-white"
                   }`}
                 >
@@ -292,10 +290,10 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
           <button
             type="button"
             onClick={() => onOpenAudit("Full Case Study Deck")}
-            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full adsolve-gradient-bar text-white font-display font-semibold text-base sm:text-lg shadow-[0_14px_34px_rgba(225,19,252,0.3)] hover:shadow-[0_18px_40px_rgba(27,140,252,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-lg btn-accent text-white font-display font-semibold text-base sm:text-lg cursor-pointer"
           >
             <span>Request Full Case Study Deck</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1B0536] transition-transform duration-300 group-hover:rotate-45">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white text-[#1B0536] transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="w-4 h-4" />
             </span>
           </button>
