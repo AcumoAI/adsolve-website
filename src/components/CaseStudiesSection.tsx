@@ -123,7 +123,7 @@ function StickyCaseCard({
 
   return (
     <div
-      className="sticky"
+      className="lg:sticky"
       style={{
         top: `${stickyTopPx}px`,
         zIndex: index + 1,
@@ -134,20 +134,20 @@ function StickyCaseCard({
           scale,
           transformOrigin: "top center",
         }}
-        className={`relative rounded-[28px] overflow-hidden text-[#1B0536] shadow-[0_28px_70px_rgba(8,2,18,0.45)] transition-shadow ${study.cardBg}`}
+        className={`relative rounded-[1.75rem] overflow-hidden text-[#1B0536] shadow-[0_28px_70px_rgba(8,2,18,0.45)] transition-shadow lg:h-[min(44rem,calc(100vh-9rem))] ${study.cardBg}`}
       >
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
+          className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-full"
         >
           {/* Left Column: Bold Title, Larger Copy, Clean Metrics, Larger CTAs */}
-          <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-7 sm:gap-8">
+          <div className="lg:col-span-6 p-7 sm:p-10 lg:p-10 xl:p-12 flex flex-col justify-between gap-6 min-h-0">
             <div className="space-y-5">
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.03em] leading-[1.06] text-[#1B0536]">
+              <h3 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-5xl xl:text-6xl tracking-[-0.03em] leading-[1.06] text-[#1B0536]">
                 {study.client}
               </h3>
 
-              <p className="text-base sm:text-lg lg:text-[1.2rem] text-[#1B0536]/78 leading-[1.58]">
+              <p className="text-lg sm:text-xl lg:text-xl xl:text-2xl text-[#1B0536]/78 leading-[1.5]">
                 {study.summary}
               </p>
             </div>
@@ -156,10 +156,10 @@ function StickyCaseCard({
             <div className="grid grid-cols-3 gap-4 sm:gap-6">
               {study.stats.map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[2.1rem] text-[#1B0536] tracking-tight leading-none mb-1.5">
+                  <p className="font-display font-extrabold text-3xl sm:text-4xl lg:text-4xl xl:text-5xl text-[#1B0536] tracking-tight leading-none mb-1.5">
                     {stat.value}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#1B0536]/65 font-medium leading-snug">
+                  <p className="text-sm sm:text-base text-[#1B0536]/65 font-medium leading-snug">
                     {stat.label}
                   </p>
                 </div>
@@ -188,11 +188,11 @@ function StickyCaseCard({
           </div>
 
           {/* Right Column: Full-Bleed Edge-to-Edge Showcase Photo (Zero Strokes/Outlines) */}
-          <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[480px] overflow-hidden">
+          <div className="lg:col-span-6 relative min-h-[16.25rem] sm:min-h-[21.25rem] lg:min-h-0 overflow-hidden">
             <img
               src={study.image}
               alt={`${study.client} digital marketing campaign showcase`}
-              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+              className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03] lg:absolute lg:inset-0"
             />
           </div>
         </motion.div>
@@ -225,25 +225,25 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-[#E113FC]/12 blur-3xl" />
-        <div className="absolute bottom-12 right-0 w-[540px] h-[540px] rounded-full bg-[#1B8CFC]/12 blur-3xl" />
+        <div className="absolute -top-24 left-1/4 w-[32.5rem] h-[32.5rem] rounded-full bg-[#E113FC]/12 blur-3xl" />
+        <div className="absolute bottom-12 right-0 w-[33.75rem] h-[33.75rem] rounded-full bg-[#1B8CFC]/12 blur-3xl" />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative site-container">
         {/* Clean Centered Section Heading (matching the reference framing) */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-display font-semibold uppercase tracking-[0.16em] text-white/85 mb-4">
+        <div className="text-center max-w-5xl mx-auto mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-sm font-display font-semibold uppercase tracking-[0.16em] text-white/85 mb-4">
             Featured Case Studies
           </span>
 
-          <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08] text-white mb-4">
+          <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[1.08] text-white mb-4">
             Campaigns that turned{" "}
             <span className="adsolve-gradient-text">
               hidden gems into leaders
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-white/70 leading-relaxed mb-7">
+          <p className="text-base sm:text-lg text-white/70 leading-relaxed mb-7">
             Scroll through how we pair Fortune 500 strategy with bold creative
             to build predictable revenue for ambitious brands.
           </p>
@@ -257,7 +257,7 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
                   key={channel}
                   type="button"
                   onClick={() => setSelectedChannel(channel)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+                  className={`px-3.5 py-1.5 rounded-full text-sm sm:text-base font-medium transition-all cursor-pointer border ${
                     active
                       ? "adsolve-gradient-bar border-transparent text-white shadow-[0_6px_20px_rgba(225,19,252,0.35)]"
                       : "bg-white/6 border-white/15 text-white/75 hover:bg-white/12 hover:text-white"
@@ -292,7 +292,7 @@ export function CaseStudiesSection({ onOpenAudit }: CaseStudiesSectionProps) {
           <button
             type="button"
             onClick={() => onOpenAudit("Full Case Study Deck")}
-            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full adsolve-gradient-bar text-white font-display font-semibold text-sm sm:text-base shadow-[0_14px_34px_rgba(225,19,252,0.3)] hover:shadow-[0_18px_40px_rgba(27,140,252,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer"
+            className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full adsolve-gradient-bar text-white font-display font-semibold text-base sm:text-lg shadow-[0_14px_34px_rgba(225,19,252,0.3)] hover:shadow-[0_18px_40px_rgba(27,140,252,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer"
           >
             <span>Request Full Case Study Deck</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1B0536] transition-transform duration-300 group-hover:rotate-45">

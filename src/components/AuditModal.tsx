@@ -78,7 +78,7 @@ export function AuditModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25 }}
-            className="relative z-10 w-full max-w-lg rounded-[28px] bg-white text-[#1B0536] p-6 sm:p-8 shadow-[0_32px_90px_rgba(18,3,36,0.5)] border border-[#503EDF]/15"
+            className="relative z-10 w-full max-w-lg rounded-[1.75rem] bg-white text-[#1B0536] p-6 sm:p-8 shadow-[0_32px_90px_rgba(18,3,36,0.5)] border border-[#503EDF]/15"
           >
             <button
               type="button"
@@ -120,7 +120,7 @@ export function AuditModal({
                     <LightbulbMarkGradient className="w-6 h-7" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-display font-semibold uppercase tracking-[0.15em] text-[#503EDF]">
+                    <p className="text-[0.6875rem] font-display font-semibold uppercase tracking-[0.15em] text-[#503EDF]">
                       Free Strategy Teardown
                     </p>
                     <h3

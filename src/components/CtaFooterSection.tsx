@@ -24,13 +24,13 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
     <>
       {/* Vibrant Pre-Footer CTA Band */}
       <section className="relative py-16 sm:py-22 adsolve-indigo-section overflow-hidden">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="relative rounded-[30px] bg-[#1B0536] border border-white/15 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_30px_70px_rgba(18,3,36,0.45)]"
+            className="relative rounded-[1.875rem] bg-[#1B0536] border border-white/15 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_30px_70px_rgba(18,3,36,0.45)]"
           >
             {/* Subtle luminous corner accent */}
             <div
@@ -45,14 +45,14 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-7 text-left">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-display font-semibold uppercase tracking-[0.14em] text-white/90 mb-5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-sm font-display font-semibold uppercase tracking-[0.14em] text-white/90 mb-5">
                   Complimentary 15-Min Teardown
                 </span>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] leading-[1.08] text-white mb-4">
+                <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] leading-[1.08] text-white mb-4">
                   Ready to light up your{" "}
                   <span className="adsolve-gradient-text">brand&apos;s growth?</span>
                 </h2>
-                <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-xl mb-8">
+                <p className="text-lg sm:text-xl lg:text-2xl text-white/75 leading-relaxed max-w-xl mb-8">
                   Book a no-pressure strategy audit. We&apos;ll review your SEO,
                   social channels, and ad funnels and hand you 3 immediate wins
                   you can act on this week.
@@ -61,7 +61,7 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
                 <button
                   type="button"
                   onClick={() => onOpenAudit("Complimentary 15-Min Marketing Audit")}
-                  className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white text-[#1B0536] font-display font-semibold text-sm sm:text-base shadow-[0_14px_34px_rgba(0,0,0,0.3)] hover:scale-[1.02] transition-all cursor-pointer"
+                  className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white text-[#1B0536] font-display font-semibold text-base sm:text-lg shadow-[0_14px_34px_rgba(0,0,0,0.3)] hover:scale-[1.02] transition-all cursor-pointer"
                 >
                   <span>Claim Your Free Audit</span>
                   <span className="flex h-9 w-9 items-center justify-center rounded-full adsolve-gradient-bar text-white transition-transform duration-300 group-hover:rotate-45">
@@ -81,10 +81,10 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1B0536]/60 via-transparent to-transparent" />
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-xl bg-[#1B0536]/80 backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-white">
                     <div>
-                      <p className="font-display font-semibold text-xs sm:text-sm">
+                      <p className="font-display font-semibold text-sm sm:text-base">
                         Direct Strategist Review
                       </p>
-                      <p className="text-[11px] text-white/70">
+                      <p className="text-[0.8125rem] text-white/70">
                         Response within 1 business day
                       </p>
                     </div>
@@ -98,13 +98,13 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
       </section>
 
       {/* Full-Bleed White Editorial Footer */}
-      <footer className="relative w-full bg-white text-[#1B0536] px-6 sm:px-10 lg:px-12 pt-9 sm:pt-11 lg:pt-12 pb-7 sm:pb-8 overflow-hidden">
-        <div className="w-full">
+      <footer className="relative w-full bg-white text-[#1B0536] px-[clamp(1.25rem,3vw,4.5rem)] pt-9 sm:pt-11 lg:pt-12 pb-7 sm:pb-8 overflow-hidden">
+        <div className="site-container !px-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Left Column: Intro Copy + Compact CTA Button (and Giant ADSOLVE on Desktop) */}
             <div className="lg:col-span-6 min-w-0 flex flex-col justify-between">
               <div className="max-w-sm">
-                <p className="font-sans text-lg sm:text-xl leading-[1.38] text-[#1B0536] font-normal mb-6">
+                <p className="font-sans text-xl sm:text-2xl leading-[1.38] text-[#1B0536] font-normal mb-6">
                   Marketing can feel complicated. Reaching us isn&apos;t.
                   <br />
                   Contact the AdSolve team anytime.
@@ -113,7 +113,7 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
                 <button
                   type="button"
                   onClick={() => onOpenAudit("General Inquiry")}
-                  className="inline-flex items-center justify-center rounded-lg bg-[#1B0536] hover:bg-[#503EDF] px-6 py-3 text-xs sm:text-sm font-display font-semibold tracking-wide text-white transition-colors shadow-[0_10px_24px_rgba(27,5,54,0.16)] cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#1B0536] hover:bg-[#503EDF] px-6 py-3 text-sm sm:text-base font-display font-semibold tracking-wide text-white transition-colors shadow-[0_10px_24px_rgba(27,5,54,0.16)] cursor-pointer"
                 >
                   Get in touch
                 </button>
@@ -240,7 +240,7 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
                   </div>
 
                   {/* Mobile-only compact legal links beside socials (matching mobile reference) */}
-                  <div className="flex lg:hidden items-center gap-2 text-xs text-[#1B0536]/65">
+                  <div className="flex lg:hidden items-center gap-2 text-sm text-[#1B0536]/65">
                     <span>Edmonton, AB</span>
                     <span>•</span>
                     <a href="#services" className="hover:text-[#503EDF]">
@@ -255,7 +255,7 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
               </div>
 
               {/* Desktop Bottom-Right Copyright & Legal Row */}
-              <div className="hidden lg:flex items-center justify-between gap-6 pt-8 text-xs text-[#1B0536]/65">
+              <div className="hidden lg:flex items-center justify-between gap-6 pt-8 text-sm text-[#1B0536]/65">
                 <p>
                   © {new Date().getFullYear()} All rights reserved, AdSolve
                   Media.
@@ -288,7 +288,7 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
                 ADSOLVE
               </span>
             </a>
-            <p className="mt-3 text-xs text-[#1B0536]/65">
+            <p className="mt-3 text-sm text-[#1B0536]/65">
               © {new Date().getFullYear()} All rights reserved, AdSolve Media.
             </p>
           </div>

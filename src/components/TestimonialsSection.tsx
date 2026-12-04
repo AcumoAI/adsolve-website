@@ -51,17 +51,17 @@ export function TestimonialsSection() {
       {/* Subtle decorative arch backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-44 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full border border-white/15"
+        className="pointer-events-none absolute -bottom-44 left-1/2 -translate-x-1/2 w-[56.25rem] h-[26.25rem] rounded-full border border-white/15"
       />
 
-      <div className="relative max-w-5xl mx-auto px-5 sm:px-8">
+      <div className="relative site-container">
         {/* Split Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-white/75 mb-3">
+            <span className="inline-block text-sm font-semibold uppercase tracking-[0.18em] text-white/75 mb-4">
               Client Stories
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08] text-white max-w-xl">
+            <h2 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] tracking-[-0.035em] leading-[1.02] text-white max-w-6xl">
               Real growth. Unfiltered client feedback.
             </h2>
           </div>
@@ -91,7 +91,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* Frosted Editorial Quote Card */}
-        <div className="relative rounded-[28px] bg-white/12 backdrop-blur-xl border border-white/22 p-7 sm:p-11 shadow-[0_24px_60px_rgba(27,5,54,0.24)]">
+        <div className="relative rounded-[1.75rem] bg-white/12 backdrop-blur-xl border border-white/22 p-7 sm:p-12 lg:p-14 shadow-[0_24px_60px_rgba(27,5,54,0.24)]">
           <Quote
             aria-hidden="true"
             className="absolute top-7 right-8 w-12 h-12 sm:w-16 sm:h-16 text-white/12"
@@ -108,14 +108,14 @@ export function TestimonialsSection() {
               {/* Client Meta Row */}
               <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-13 w-13 items-center justify-center rounded-full bg-white text-[#503EDF] font-display font-extrabold text-lg shadow-md">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#503EDF] font-display font-extrabold text-lg shadow-md">
                     {current.initials}
                   </div>
                   <div>
-                    <p className="font-display font-bold text-lg sm:text-xl text-white">
+                    <p className="font-display font-bold text-xl sm:text-2xl text-white">
                       {current.name}
                     </p>
-                    <p className="text-sm text-white/75">{current.role}</p>
+                    <p className="text-base text-white/75">{current.role}</p>
                   </div>
                 </div>
 
@@ -132,7 +132,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Expressive Pull Quote */}
-              <blockquote className="font-display font-medium text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.42] tracking-[-0.015em] text-white/95 max-w-4xl">
+              <blockquote className="font-display font-medium text-2xl sm:text-3xl lg:text-[2.5rem] leading-[1.3] tracking-[-0.02em] text-white/95 max-w-6xl">
                 &ldquo;{current.quote}&rdquo;
               </blockquote>
             </motion.div>

@@ -106,7 +106,7 @@ export function HeroMonumentalWordmark() {
   return (
     <div className="relative w-full select-none flex flex-col items-center">
       {/* Sweeping upward arch above ADSOLVE */}
-      <div className="w-[54%] sm:w-[46%] md:w-[40%] max-w-[460px] mb-1 sm:mb-0 md:-mb-2 text-white/95 pointer-events-none">
+      <div className="w-[54%] sm:w-[46%] md:w-[40%] max-w-[28.75rem] mb-1 sm:mb-0 md:-mb-2 text-white/95 pointer-events-none">
         <SweepingArch className="w-full h-auto drop-shadow-[0_4px_24px_rgba(255,255,255,0.28)]" />
       </div>
 
@@ -157,15 +157,15 @@ export function HeroMonumentalWordmark() {
 
       {/* Refined Futura-inspired MEDIA subtitle framed cleanly below the bulb base */}
       <div className="mt-6 sm:mt-9 md:mt-11 flex items-center gap-4 sm:gap-6 text-white/90">
-        <span className="hidden sm:block h-[1px] w-12 bg-white/35" />
-        <div className="flex items-center gap-4 sm:gap-7 font-sans font-medium tracking-[0.58em] text-xs sm:text-sm md:text-base uppercase pl-[0.58em]">
+        <span className="hidden sm:block h-[0.0625rem] w-12 bg-white/35" />
+        <div className="flex items-center gap-4 sm:gap-7 font-sans font-medium tracking-[0.58em] text-sm sm:text-base md:text-lg uppercase pl-[0.58em]">
           <span>M</span>
           <span>E</span>
           <span>D</span>
           <span>I</span>
           <span>A</span>
         </div>
-        <span className="hidden sm:block h-[1px] w-12 bg-white/35" />
+        <span className="hidden sm:block h-[0.0625rem] w-12 bg-white/35" />
       </div>
     </div>
   );
