@@ -4,12 +4,12 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  BarChart3,
-  Compass,
   Mail,
   Megaphone,
+  Monitor,
+  Palette,
   Search,
-  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 
 interface ServicesSectionProps {
@@ -18,9 +18,9 @@ interface ServicesSectionProps {
 
 /*
  * Ordered row-by-row for the 2-column grid:
- *   row 1: SEO            | Analytics
- *   row 2: Social         | Brand        (taller row)
- *   row 3: Paid Media     | Email & CRM
+ *   row 1: SEO             | Paid Media & Performance Marketing
+ *   row 2: Social Media    | Brand Strategy & Identity Design
+ *   row 3: Website Dev     | Email Marketing & CRM Automation
  */
 const services = [
   {
@@ -34,14 +34,14 @@ const services = [
     overlay: "bg-[#1B8CFC]",
   },
   {
-    id: "analytics",
-    title: "Analytics & Growth Reporting",
-    shortTag: "Clear Numbers",
+    id: "paid",
+    title: "Paid Media & Performance Marketing",
+    shortTag: "Performance ROI",
     description:
-      "No vanity metrics. We build live dashboards and monthly insights that tie every dollar and every post back to leads, bookings and revenue, so you always know what is working.",
-    deliverables: ["Live Dashboards", "Attribution Tracking", "Monthly Insights"],
-    icon: BarChart3,
-    overlay: "bg-[#1B0536]",
+      "Data-driven advertising strategies across Google, Meta, LinkedIn and other digital platforms to generate qualified leads, increase sales and maximize your return on investment.",
+    deliverables: ["Paid Advertising", "PPC Management", "Google & Meta Ads"],
+    icon: TrendingUp,
+    overlay: "bg-[#503EDF]",
   },
   {
     id: "social",
@@ -55,31 +55,31 @@ const services = [
   },
   {
     id: "brand",
-    title: "Brand Positioning & Conversion Design",
-    shortTag: "Premium Elevation",
+    title: "Brand Strategy & Identity Design",
+    shortTag: "Visual Identity",
     description:
-      "Look like the obvious choice in your market. We craft distinctive messaging, high-converting landing pages, and cohesive brand ecosystems that command higher prices.",
-    deliverables: ["Messaging & Positioning", "Landing Page CRO", "Visual Identity"],
-    icon: Sparkles,
+      "Build a distinctive brand through strategic positioning, professional logo design and a cohesive visual identity that connects with your audience.",
+    deliverables: ["Brand Strategy", "Logo Design", "Visual Identity"],
+    icon: Palette,
     overlay: "bg-[#A638FC]",
   },
   {
-    id: "paid",
-    title: "Paid Media & Performance Ads",
-    shortTag: "Predictable ROI",
+    id: "web",
+    title: "Website & Landing Page Development",
+    shortTag: "Conversion UX",
     description:
-      "Stop burning budget on boosted posts. We architect full-funnel Meta, Google, and TikTok ad campaigns with rapid creative testing focused strictly on revenue and ROAS.",
-    deliverables: ["Meta & TikTok Ads", "Google Search & Shopping", "Retargeting Funnels"],
-    icon: Compass,
-    overlay: "bg-[#503EDF]",
+      "Conversion-focused websites and landing pages designed to strengthen your digital presence, improve user experience and turn visitors into customers.",
+    deliverables: ["Website Design", "Landing Pages", "Conversion Rate Optimization"],
+    icon: Monitor,
+    overlay: "bg-[#1B8CFC]",
   },
   {
     id: "email",
-    title: "Email & CRM Automation",
-    shortTag: "Repeat Revenue",
+    title: "Email Marketing & CRM Automation",
+    shortTag: "Customer Retention",
     description:
-      "Turn one-time buyers into loyal regulars. We set up automated email and SMS flows, lead nurturing and win-back campaigns that quietly grow revenue while you sleep.",
-    deliverables: ["Email & SMS Flows", "Lead Nurturing", "Win-Back Campaigns"],
+      "Build stronger customer relationships, nurture leads and increase customer retention through targeted email campaigns and intelligent marketing automation.",
+    deliverables: ["Email Campaigns", "CRM Automation", "Lead Nurturing"],
     icon: Mail,
     overlay: "bg-[#1B0536]",
   },

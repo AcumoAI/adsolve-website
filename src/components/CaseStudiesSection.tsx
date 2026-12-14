@@ -32,58 +32,72 @@ const filterChannels = [
 
 const caseStudies: CaseStudy[] = [
   {
-    id: "northside-coffee",
-    client: "Northside Specialty Coffee",
-    tags: ["Paid Social", "Content", "SEO"],
-    headline: "+340% Online Subscriptions & 4.8x Meta ROAS in 90 Days",
+    id: "natural-skincare",
+    client: "More Sales. Less Ad Spend.",
+    tags: ["Paid Social", "Content"],
+    headline: "+50% Online Purchases & 46% Lower Cost Per Purchase in 7 Days",
     summary:
-      "We rebuilt Northside's social content engine around authentic origin storytelling and paired it with hyper-targeted local Meta funnels—turning an Edmonton neighbourhood roaster into a province-wide favorite.",
+      "A natural skincare brand was struggling with high customer acquisition costs. We restructured its Meta Ads campaigns, refreshed ad creatives and refined audience targeting to increase online purchases while reducing advertising costs — all in just seven days.",
     stats: [
-      { value: "+340%", label: "Bean Subscriptions" },
-      { value: "4.8x", label: "Blended ROAS" },
-      { value: "1.2M", label: "Reel Views" },
+      { value: "+50%", label: "Online Purchases" },
+      { value: "−46%", label: "Cost Per Purchase" },
+      { value: "−19%", label: "Ad Spend" },
     ],
-    image: "/images/case-coffee.jpg",
-    cardBg:
-      "bg-white",
+    image: "/images/case-skincare-natural.jpg",
+    cardBg: "bg-white",
     tagStyle: "bg-[#1B0536]/7 text-[#1B0536]/80 border-[#1B0536]/12",
-    highlightBadge: "+340% Online Subscriptions",
+    highlightBadge: "+50% Online Purchases",
   },
   {
-    id: "lumina-skincare",
-    client: "Lumina Botanical Clinic",
-    tags: ["Brand Strategy", "Paid Social", "Content"],
-    headline: "+218% Direct-to-Consumer Revenue & 62% Lower CPA",
+    id: "automotive-detailing",
+    client: "Double the Customers. More Than Double the Revenue.",
+    tags: ["Paid Social", "SEO", "Google Ads"],
+    headline: "2x Customer Base & 2.3x Sales Revenue in 30 Days",
     summary:
-      "Through a sharper premium brand narrative, scroll-stopping UGC creative sprints, and conversion-first landing pages, Lumina scaled bookings and serum sales without increasing ad waste.",
+      "An Alberta-based automotive detailing business struggled to reach new customers despite offering exceptional services. We combined targeted digital advertising, local search optimization and reputation management to increase customer acquisition and drive revenue growth in just 30 days.",
     stats: [
-      { value: "+218%", label: "Monthly Revenue" },
-      { value: "-62%", label: "Cost Per Acquisition" },
-      { value: "3.9x", label: "Landing CVR" },
+      { value: "2x", label: "Customer Base" },
+      { value: "2.3x", label: "Sales Revenue" },
+      { value: "+73%", label: "Online Actions" },
     ],
-    image: "/images/case-skincare.jpg",
-    cardBg:
-      "bg-[#F1ECFF]",
+    image: "/images/case-automotive.jpg",
+    cardBg: "bg-[#F1ECFF]",
     tagStyle: "bg-[#503EDF]/8 text-[#503EDF] border-[#503EDF]/15",
-    highlightBadge: "-62% Cost Per Acquisition",
+    highlightBadge: "2.3x Sales Revenue",
   },
   {
-    id: "verve-interiors",
-    client: "Verve Architectural Interiors",
-    tags: ["SEO", "Google Ads", "Brand Strategy"],
-    headline: "47 High-Ticket Consultation Leads/Month & #1 Local Rankings",
+    id: "mechanical-services",
+    client: "From Hidden Online to Highly Visible Locally.",
+    tags: ["SEO", "Brand Strategy", "Google Ads"],
+    headline: "1,677 Website Sessions, 543 Phone Calls & +428% Review Growth",
     summary:
-      "We engineered a high-intent Google Search and Local SEO moat targeting luxury renovations across Alberta—replacing inconsistent word-of-mouth with a predictable monthly consultation pipeline.",
+      "An established mechanical services company had over a decade of industry experience but minimal online visibility. We redesigned its website, strengthened its local search presence and built a cohesive digital strategy to increase visibility, customer inquiries and brand credibility.",
     stats: [
-      { value: "47/mo", label: "Qualified Leads" },
-      { value: "#1", label: "18 Local Keywords" },
-      { value: "$420k+", label: "Attributed Pipeline" },
+      { value: "1,677", label: "Website Sessions" },
+      { value: "543", label: "Phone Calls" },
+      { value: "+428%", label: "Review Growth" },
     ],
-    image: "/images/case-interiors.jpg",
-    cardBg:
-      "bg-[#E6F2FF]",
+    image: "/images/case-mechanical.jpg",
+    cardBg: "bg-[#E6F2FF]",
     tagStyle: "bg-[#1B8CFC]/10 text-[#146CC9] border-[#1B8CFC]/20",
-    highlightBadge: "$420k+ Attributed Pipeline",
+    highlightBadge: "+428% Review Growth",
+  },
+  {
+    id: "vocal-coach-seo",
+    client: "From Global Recognition to Global Search Authority.",
+    tags: ["SEO", "Content", "Brand Strategy"],
+    headline: "+41% Organic Traffic Growth & 100+ #1 Search Rankings",
+    summary:
+      "An internationally recognized vocal coach with an established digital course business relied heavily on branded searches to attract website visitors. We developed a comprehensive SEO and content strategy to reach new audiences, increase organic discoverability and secure visibility across traditional and AI-powered search results.",
+    stats: [
+      { value: "+41%", label: "Organic Traffic Growth in 3 Months" },
+      { value: "100+", label: "#1 Search Rankings by September" },
+      { value: "9.5K", label: "Ranking Keywords by September" },
+    ],
+    image: "/images/case-vocal-coach.jpg",
+    cardBg: "bg-[#F7F1FF]",
+    tagStyle: "bg-[#A638FC]/10 text-[#A638FC] border-[#A638FC]/20",
+    highlightBadge: "100+ #1 Search Rankings",
   },
 ];
 
@@ -118,8 +132,8 @@ function StickyCaseCard({
     [1, targetOpacity]
   );
 
-  // Subtle top peek offset for each stacked card (just like the reference motion)
-  const stickyTopPx = 88 + index * 22;
+  // Subtle top peek offset for each stacked card (tighter so all 4 cards fit laptop heights)
+  const stickyTopPx = 56 + index * 16;
 
   return (
     <div
@@ -134,54 +148,54 @@ function StickyCaseCard({
           scale,
           transformOrigin: "top center",
         }}
-        className={`relative rounded-xl overflow-hidden text-[#1B0536] transition-shadow lg:h-[min(44rem,calc(100vh-9rem))] ${study.cardBg}`}
+        className={`relative rounded-xl overflow-hidden text-[#1B0536] transition-shadow ${study.cardBg}`}
       >
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-full"
+          className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[min(36rem,calc(100vh-8rem))]"
         >
-          {/* Left Column: Bold Title, Larger Copy, Clean Metrics, Larger CTAs */}
-          <div className="lg:col-span-6 p-7 sm:p-10 lg:p-10 xl:p-12 flex flex-col justify-between gap-6 min-h-0">
-            <div className="space-y-5">
-              <h3 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-5xl xl:text-6xl tracking-[-0.03em] leading-[1.06] text-[#1B0536]">
+          {/* Left Column: Bold Title, Copy, Clean Metrics, Dual CTAs */}
+          <div className="lg:col-span-6 p-7 sm:p-9 lg:p-8 xl:p-11 flex flex-col justify-between gap-6 lg:gap-5 xl:gap-6">
+            <div className="space-y-4 lg:space-y-3.5 xl:space-y-4">
+              <h3 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[clamp(1.85rem,3vw,3.15rem)] tracking-[-0.03em] leading-[1.08] text-[#1B0536]">
                 {study.client}
               </h3>
 
-              <p className="text-lg sm:text-xl lg:text-xl xl:text-2xl text-[#1B0536]/78 leading-[1.5]">
+              <p className="text-base sm:text-lg lg:text-[clamp(0.95rem,1.25vw,1.25rem)] text-[#1B0536]/78 leading-[1.52]">
                 {study.summary}
               </p>
             </div>
 
             {/* Clean Metric Trio — No Divider Lines */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-5">
               {study.stats.map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-display font-extrabold text-3xl sm:text-4xl lg:text-4xl xl:text-5xl text-[#1B0536] tracking-tight leading-none mb-1.5">
+                  <p className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[clamp(1.6rem,2.4vw,2.6rem)] text-[#1B0536] tracking-tight leading-none mb-1.5">
                     {stat.value}
                   </p>
-                  <p className="text-sm sm:text-base text-[#1B0536]/65 font-medium leading-snug">
+                  <p className="text-xs sm:text-sm lg:text-[0.9rem] text-[#1B0536]/65 font-medium leading-snug">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Bottom: Larger Dual Action Buttons */}
+            {/* Bottom: Dual Action Buttons */}
             <div className="flex flex-wrap items-center gap-5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenAudit(`Case Study: ${study.client}`)}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#1B0536] text-white font-display font-semibold text-base hover:bg-[#503EDF] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1B0536] text-white font-display font-semibold text-sm sm:text-base hover:bg-[#503EDF] transition-colors cursor-pointer"
               >
-                <span>View Breakdown</span>
+                <span>View Case Study</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onOpenAudit(`Similar Results to ${study.client}`)}
-                className="group/link inline-flex items-center gap-1.5 py-2 text-base font-display font-semibold text-[#1B0536] hover:text-[#503EDF] transition-colors cursor-pointer"
+                className="group/link inline-flex items-center gap-1.5 py-2 text-sm sm:text-base font-display font-semibold text-[#1B0536] hover:text-[#503EDF] transition-colors cursor-pointer"
               >
-                <span>Get Similar Results</span>
+                <span>Let&apos;s Talk Growth</span>
                 <ChevronRight className="w-5 h-5 transition-transform group-hover/link:translate-x-1" />
               </button>
             </div>
