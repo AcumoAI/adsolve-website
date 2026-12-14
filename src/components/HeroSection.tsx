@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Award, Menu, X } from "lucide-react";
 import { LightbulbMark } from "./BrandMarks";
 
 interface HeroSectionProps {
@@ -162,15 +162,23 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
             {/* Left-Aligned Editorial Typography Block (poster-scale on mobile, paired with hand on lg+) */}
             <div className="lg:pl-[31%] xl:pl-[32%] flex flex-col items-start text-left">
               {/* Brand Eyebrow Kicker */}
-              <motion.div
+              <motion.a
+                href="https://bestofbestreview.com/awards/adsolve-media-inc-best-digital-marketing-agency-in-edmonton"
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-display font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[#66B6FF] mb-5 sm:mb-6 whitespace-nowrap"
+                className="group inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-3 text-xs sm:text-sm font-display font-bold tracking-[0.11em] sm:tracking-[0.15em] uppercase text-[#66B6FF] hover:text-white transition-colors mb-5 sm:mb-6"
               >
                 <span className="h-[2px] w-6 sm:w-9 shrink-0 bg-[#1B8CFC]" />
-                <span>Edmonton Digital Marketing Agency</span>
-              </motion.div>
+                <Award className="w-4 h-4 shrink-0 text-[#E113FC]" />
+                <span>Best Digital Marketing Agency in Edmonton</span>
+                <span className="hidden sm:inline font-medium text-[#EAE4FA]/60 tracking-[0.1em] group-hover:text-[#EAE4FA]/85 transition-colors">
+                  · Best Of Best Review
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#66B6FF] group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </motion.a>
 
               {/* Properly Aligned Headline + Paragraph Inline In Front of "Soul." */}
               <motion.div

@@ -33,9 +33,9 @@ const testimonials: Testimonial[] = [
     accent: "bg-[#503EDF]",
   },
   {
-    name: "Charles Nguyen",
-    business: "O Detail",
-    initials: "CN",
+    name: "Business Owner",
+    business: "Automotive Services, Calgary",
+    initials: "BO",
     service: "Web & Campaigns",
     quote:
       "I've had many issues with previous media agencies. AdSolve is the only agency that tended to my needs—comfortably and professionally. The website quality and campaign management went beyond my expectations.",
@@ -105,9 +105,9 @@ const testimonials: Testimonial[] = [
     accent: "bg-[#E113FC]",
   },
   {
-    name: "Eddy",
-    business: "Eddytime Mechanical",
-    initials: "EM",
+    name: "Business Owner",
+    business: "Mechanical Services, Calgary",
+    initials: "BO",
     service: "SEO & Traffic",
     quote:
       "AdSolve transformed our online presence from invisible to thriving in 10 months. Our search ranking went from below position 50 to an average map rank of 2.6, and traffic grew from 10 monthly visits to over 1,600.",
@@ -187,7 +187,7 @@ function MarqueeRow({
           >
             {items.map((testimonial) => (
               <TestimonialCard
-                key={`${copy}-${testimonial.name}`}
+                key={`${copy}-${testimonial.name}-${testimonial.business}`}
                 testimonial={testimonial}
               />
             ))}
