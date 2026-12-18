@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Heart, Instagram, Linkedin, Mail } from "lucide-react";
 
 interface CtaFooterSectionProps {
   onOpenAudit: (service?: string) => void;
@@ -272,6 +272,27 @@ export function CtaFooterSection({ onOpenAudit }: CtaFooterSectionProps) {
             </a>
             <p className="mt-3 text-sm text-[#1B0536]/65">
               © {new Date().getFullYear()} All rights reserved, AdSolve Media.
+            </p>
+          </div>
+
+          {/* Bottom Credit Strip */}
+          <div className="mt-6 pt-5 border-t border-[#1B0536]/12 text-center text-sm text-[#1B0536]/65">
+            <p className="inline-flex items-center justify-center gap-1.5">
+              <span>Made with</span>
+              <Heart
+                className="w-3.5 h-3.5 fill-[#E113FC] text-[#E113FC]"
+                aria-hidden="true"
+              />
+              <span className="sr-only">love</span>
+              <span>by</span>
+              <a
+                href="https://www.acumoai.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#1B0536] underline underline-offset-4 decoration-[#1B0536]/25 hover:text-[#503EDF] hover:decoration-[#503EDF] transition-colors"
+              >
+                Acumo
+              </a>
             </p>
           </div>
         </div>
